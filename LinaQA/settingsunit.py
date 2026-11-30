@@ -127,6 +127,8 @@ def set_default_settings(settings):
         settings.setValue("Use rescale", "False")
     if not settings.contains("Scale factor"):
         settings.setValue("Scale factor", "1.0")
+    if not settings.contains("Renumber"):
+        settings.setValue("Renumber", "False")
     settings.endGroup()
 
     settings.beginGroup("Window")

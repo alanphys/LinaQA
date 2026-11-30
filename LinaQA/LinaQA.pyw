@@ -410,6 +410,7 @@ class LinaQA(QMainWindow):
 
     def save_all(self):
         self.ui.statusbar.status_clear()
+        renumber = self.settings.value("PyDicom/Renumber", False, bool)
         dirpath = osp.dirname(osp.realpath(self.filenames[self.imager.index]))
         ostype = system()
         dirpath = QFileDialog.getExistingDirectory(self, "Choose directory to save files to", dirpath)
@@ -418,7 +419,7 @@ class LinaQA(QMainWindow):
                 if hasattr(ds, "pixel_array"):
                     arr = ds.pixel_array
                     ds.PixelData = arr.tobytes()
-                filename = osp.basename(self.filenames[i])
+                filename = osp.basename(ds.filename) if not renumber else f"{i:06}"
                 filename = osp.splitext(filename)[0] + "_un.dcm"
                 ds.save_as(osp.join(dirpath, filename), True)
             self.is_changed = False
