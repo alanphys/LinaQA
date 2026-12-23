@@ -149,18 +149,17 @@ class LinaQAMaxCountRate(MaxCountRate):
         results_text = self.results().splitlines()
         canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata, logo=logo)
 
-        for idx, text in enumerate(results_text):
-            canvas.add_text(text=text, location=(2.0, 22-idx*0.5))
+        canvas.add_text(text=results_text)
 
         analysis_images = io.BytesIO()
         plt.clf()
         self.plot(show=False)
         plt.savefig(analysis_images)
-        canvas.add_image(analysis_images, location=(1, 3), dimensions=(18, 18))
+        canvas.add_image(analysis_images, dimensions=(18, 18))
 
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 2.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 2))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
 
