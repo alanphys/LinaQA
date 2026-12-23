@@ -298,36 +298,27 @@ class LinaQAPlanarUniformity(PlanarUniformity):
         """
         analysis_title = f"{self._model} Analysis"
         canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata, logo=logo)
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 2.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 2))
-
         plt.clf()
         figs, axs = self.plot(show=False)
         for key, result in self.frame_results.items():
             if key != "1":
                 canvas.add_new_page()
-            canvas.add_text(
-                text=f"Frame {key}: ",
-                location=(2.0, 22.0))
-            canvas.add_text(
-                text=f"UFOV integral uniformity: {result['ufov'].integral_uniformity: .2f}%",
-                location=(2.0, 21.5))
-            canvas.add_text(
-                text=f"UFOV differential uniformity {result['ufov'].differential_uniformity: .2f}%",
-                location=(2.0, 21.0))
-            canvas.add_text(
-                text=f"CFOV integral uniformity: {result['cfov'].integral_uniformity: .2f}%",
-                location=(2.0, 20.5))
-            canvas.add_text(
-                text=f"CFOV differential uniformity {result['cfov'].differential_uniformity: .2f}%",
-                location=(2.0, 20.0))
+            results = [f"Frame {key}: ", f"UFOV integral uniformity: {result['ufov'].integral_uniformity: .2f}%",
+                       f"UFOV differential uniformity {result['ufov'].differential_uniformity: .2f}%",
+                       f"CFOV integral uniformity: {result['cfov'].integral_uniformity: .2f}%",
+                       f"CFOV differential uniformity {result['cfov'].differential_uniformity: .2f}%"]
+            canvas.add_text(results)
 
             axs[int(key) - 1].legend(bbox_to_anchor=(1.02, 1), loc="upper left", borderaxespad=0)
             figs[int(key) - 1].tight_layout()
             analysis_image = io.BytesIO()
             figs[int(key) - 1].savefig(analysis_image, bbox_inches="tight")
-            canvas.add_image(analysis_image, location=(1, 3), dimensions=(18, 18))
+            canvas.add_image(analysis_image, dimensions=(18, 18))
+
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
+
         canvas.finish()
 
 
