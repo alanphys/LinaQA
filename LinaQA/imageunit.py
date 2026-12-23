@@ -157,7 +157,7 @@ class Imager:
             win_max = win_max * slope + intercept
             win_min = win_min * slope + intercept
         self._window_width = win_max-win_min
-        self._window_center = (win_max + win_min)//2
+        self._window_center = (win_max + win_min)/2
 
     @check_values_exist
     def flip_lr(self):
