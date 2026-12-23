@@ -363,31 +363,31 @@ class LinaQAFourBarRes(FourBarResolution):
         canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata, logo=logo)
 
         results_text = self.results().splitlines()
-        for idx, text in enumerate(results_text):
-            canvas.add_text(text=text, location=(2.0, 22 - idx * 0.5))
+        canvas.add_text(text=results_text)
 
         plt.clf()
         figs, axs = self.plot(show=False)
         analysis_image = io.BytesIO()
         figs[0].savefig(analysis_image, bbox_inches="tight")
-        canvas.add_image(analysis_image, location=(1, 3), dimensions=(15, 15), preserve_aspect_ratio=True)
-
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 2.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 2))
+        canvas.add_image(analysis_image, dimensions=(15, 15))
 
         canvas.add_new_page()
         axs[1].legend(bbox_to_anchor=(1.02, 1), loc="upper left", borderaxespad=0)
         figs[1].tight_layout()
         analysis_image = io.BytesIO()
         figs[1].savefig(analysis_image, bbox_inches="tight")
-        canvas.add_image(analysis_image, location=(1, 13), dimensions=(15, 15), preserve_aspect_ratio=True)
+        canvas.add_image(analysis_image, dimensions=(16, 12))
 
         axs[2].legend(bbox_to_anchor=(1.02, 1), loc="upper left", borderaxespad=0)
         figs[2].tight_layout()
         analysis_image = io.BytesIO()
         figs[2].savefig(analysis_image, bbox_inches="tight")
-        canvas.add_image(analysis_image, location=(1, 0), dimensions=(15, 15), preserve_aspect_ratio=True)
+        canvas.add_image(analysis_image, dimensions=(16, 12))
+
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
+
         canvas.finish()
 
 
