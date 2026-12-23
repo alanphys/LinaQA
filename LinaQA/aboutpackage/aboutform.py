@@ -15,7 +15,7 @@ import os
 import sys
 from pathlib import Path
 
-version = "0.09.695"  # previous git commit 97964bf3
+version = "0.09.697"  # previous git commit 4f38abd2
 
 
 class About(QDialog):
