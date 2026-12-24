@@ -21,6 +21,7 @@ The Radiology tool bar provides methods to analyse and process DICOM images from
 *  |ga| :ref:`gamma`
 *  |cp| :ref:`3dphantoms`
 *  |ld| :ref:`2dphantoms`
+*  |tc| :ref:`electrondensity`
 
 .. toctree::
    :maxdepth: 1
@@ -61,3 +62,5 @@ The Radiology tool bar provides methods to analyse and process DICOM images from
 .. |cp| image:: _static/Catphan.png
 
 .. |ld| image:: _static/LasVegas.png
+
+.. |tc| image:: _static/TomoCheese.png

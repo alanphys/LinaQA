@@ -16,6 +16,7 @@ The Radiotherapy tool bar provides methods to analyse EPID images and kV images.
 *  |ml| :ref:`machinelogs`
 *  |ss| :ref:`starshot`
 *  |wl| :ref:`winstonlutz`
+*  |tc| :ref:`electrondensity`
 
 .. toctree::
    :maxdepth: 1
@@ -28,6 +29,7 @@ The Radiotherapy tool bar provides methods to analyse EPID images and kV images.
    LQHelp9-2-5.rst
    LQHelp9-2-6.rst
    LQHelp9-2-7.rst
+   LQHelp9-2-8.rst
 
 .. |cp| image:: _static/Catphan.png
 
@@ -42,3 +44,6 @@ The Radiotherapy tool bar provides methods to analyse EPID images and kV images.
 .. |ss| image:: _static/Starshot.png
 
 .. |wl| image:: _static/W-L.png
+
+.. |tc| image:: _static/TomoCheese.png
+

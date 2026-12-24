@@ -9,7 +9,7 @@
 project = "LinaQA"
 copyright = "2026, AC Chamberlain"
 author = "AC Chamberlain"
-release = "1.00"
+release = "0.09"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

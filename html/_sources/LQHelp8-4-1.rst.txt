@@ -17,5 +17,6 @@ The Radiotherapy submenu contains analysis for images and files originating from
 *   :ref:`Machine Logs <machinelogs>`
 *   :ref:`Starshot <starshot>`
 *   :ref:`Winston-Lutz <winstonlutz>`
+*   :ref:`CT Density <electrondensity>`
 
 

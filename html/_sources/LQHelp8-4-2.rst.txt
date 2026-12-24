@@ -13,4 +13,5 @@ The Radiology submenu contains analysis for images and files originating from di
 *  :ref:`3D Phantoms <3Dphantoms>`
 *  :ref:`2D Phantoms <2Dphantoms>`
 *  :ref:`Gamma <gamma>`
+*  :ref:`CT Density <electrondensity>`
 
