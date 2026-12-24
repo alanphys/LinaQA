@@ -23,7 +23,8 @@ from linaqa_types import (
      spatial_res_list,
      mlc_list,
      nuclide_list,
-     mean_area_def)
+     mean_area_def,
+     phantom_density_list)
 from qt_subclasses import MyDoubleSpinBox
 
 
@@ -219,6 +220,11 @@ def set_default_settings(settings):
         settings.setValue("Stock dose", "20")
     if not settings.contains("Mean area"):
         settings.setValue("Mean area", "Physical vol")
+    settings.endGroup()
+
+    settings.beginGroup("CT Density")
+    if not settings.contains("Density type"):
+        settings.setValue("Density type", "Tomo Cheese")
     settings.endGroup()
 
 
@@ -547,7 +553,8 @@ class VariantDelegate(QItemDelegate):
         elif isinstance(original_value, float):
             editor = MyDoubleSpinBox(parent)
             editor.setRange(-1000, 1000)
-        elif isinstance(original_value, str) and key in ["2D Type", "3D Type", "MLC Type", "VMAT test", "Nuclide", "Resolution test", "Mean area"]:
+        elif isinstance(original_value, str) and key in ["2D Type", "3D Type", "MLC Type", "VMAT test", "Nuclide",
+                                                         "Resolution test", "Mean area", "Density type"]:
             editor = QComboBox(parent)
             editor.setFrame(False)
             key = index.model().data(index.sibling(index.row(), 0))
@@ -565,6 +572,8 @@ class VariantDelegate(QItemDelegate):
                 editor.addItems(spatial_res_list)
             elif key == "Mean area":
                 editor.addItems(mean_area_def)
+            elif key == "Density type":
+                editor.addItems(phantom_density_list)
         else:
             editor = QLineEdit(parent)
             editor.setFrame(False)

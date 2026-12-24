@@ -10,7 +10,7 @@ Type definitions for LinaQA
 import inspect
 from pylinac.picketfence import MLC
 from pylinac.nuclear import Nuclide
-from pylinac import planar_imaging
+from pylinac import planar_imaging, cheese
 
 supported_modalities = ["RTIMAGE", "RTDOSE", "RTPLAN", "CT", "NM", "PT", "MR", "OT", "XA", "SR"]
 
@@ -35,6 +35,8 @@ phantom2D_list = [obj.common_name for name, obj in inspect.getmembers(planar_ima
 spatial_res_list = ["Four Bar", "Quadrant"]
 
 mlc_list = [mlc.value.get("name") for mlc in MLC]
+
+phantom_density_list = ["Tomo Cheese", "CIRS062M"]
 
 nuclide_list = [str(name) for name, value in vars(Nuclide).items() if not name.startswith("__")]
 

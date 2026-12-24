@@ -88,7 +88,10 @@ from pylinac import (
     log_analyzer,
     QuartDVT,
     ACRCT,
-    ACRMRILarge)
+    ACRMRILarge,
+    TomoCheese,
+    CIRS062M,
+)
 
 
 class LinaQA(QMainWindow):
@@ -170,6 +173,7 @@ class LinaQA(QMainWindow):
         self.ui.action_Starshot.triggered.connect(self.analyse_star)
         self.ui.action_VMAT.triggered.connect(self.analyse_vmat)
         self.ui.action_Machine_Logs.triggered.connect(self.analyse_log)
+        self.ui.action_Density.triggered.connect(self.analyse_density_phantom)
         # DX toolbar
         self.ui.action_Invert.triggered.connect(self.invert)
         self.ui.action_Scale_LUT.triggered.connect(self.scale_lut)
@@ -663,6 +667,10 @@ class LinaQA(QMainWindow):
         cb_text = self.ui.cbSpatialRes.currentText()
         self.ui.action_Spatial_Res.setToolTip(f"Analyse {cb_text} test. Long or right click to change test.")
 
+    def on_density_changed(self, index_value: str):
+        cb_text = self.ui.cbDensity.currentText()
+        self.ui.action_Density.setToolTip(f"Analyse {cb_text} density phantom. Long or right click to change test.")
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Show DICOM tag section
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1139,7 +1147,23 @@ class LinaQA(QMainWindow):
             self.ui.tabWidget.setTabVisible(3, False)
             self.ui.statusbar.status_error("No reference image defined. Please open a reference image.")
 
-# ---------------------------------------------------------------------------------------------------------------------
+    @check_valid_image
+    @show_wait_cursor
+    def analyse_density_phantom(self):
+        stream = datasets_to_stream(self.imager.datasets)
+        try:
+            if self.ui.cbDensity.currentText() == "CIRSO62M":
+                cp = CIRS062M(stream)
+            elif self.ui.cbDensity.currentText() == "Tomo Cheese":
+                cp = TomoCheese(stream)
+            else:
+                raise AttributeError
+            cp.analyze()
+            self.show_results(cp)
+        except AttributeError:
+            self.ui.statusbar.status_error("Not a valid electron density phantom")
+
+    # ---------------------------------------------------------------------------------------------------------------------
 # Reference image section
 # ---------------------------------------------------------------------------------------------------------------------
     def open_ref(self):

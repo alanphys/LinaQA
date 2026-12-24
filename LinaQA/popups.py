@@ -14,7 +14,8 @@ from linaqa_types import (
     phantom2D_list,
     spatial_res_list,
     mlc_list,
-    mean_area_def)
+    mean_area_def,
+    phantom_density_list)
 from qt_subclasses import MyDoubleSpinBox, PopupToolbar, LongPressToolButton
 
 from PyQt5.QtWidgets import QToolBar, QAction, QComboBox, QSpinBox, QTimeEdit, QCheckBox
@@ -53,6 +54,7 @@ def create_popups(form):
     create_vmat_popup(form)
     create_2dphantom_popup(form)
     create_wl_popup(form)
+    create_density_popup(form)
     create_scale_popup(form)
     create_spatialres_popup(form)
     create_tomouniformity_popup(form)
@@ -224,6 +226,29 @@ def initialize_spatialres_popup(form):
         form.ui.cbSpatialRes.setCurrentIndex(index)
     else:
         raise Exception("Invalid setting in Spatial Resolution/Resolution test")
+
+
+def create_density_popup(form):
+    # we have to insert a Combox for the density analysis manually into the toolbar
+    form.ui.density_popup = PopupToolbar()
+    form.ui.cbDensity = QComboBox()
+    form.ui.density_popup.add_vcontrol("Select electron density phantom", form.ui.cbDensity)
+    form.ui.cbDensity.addItems(phantom_density_list)
+    form.ui.cbDensity.currentIndexChanged.connect(form.on_density_changed)
+    button_rx = replace_action_with_long_press(form.ui.toolBar_Rx, form.ui.action_Density, form.ui.density_popup)
+    button_dx = replace_action_with_long_press(form.ui.toolBar_Dx, form.ui.action_Density, form.ui.density_popup)
+    button_rx.set_popup_initializer(lambda: initialize_density_popup(form))
+    button_dx.set_popup_initializer(lambda: initialize_density_popup(form))
+    initialize_density_popup(form)
+
+
+def initialize_density_popup(form):
+    density_type = form.settings.value("CT density/Density type", "Tomo Cheese", type=str)
+    index = form.ui.cbDensity.findText(density_type)
+    if index >= 0:
+        form.ui.cbDensity.setCurrentIndex(index)
+    else:
+        raise Exception("Invalid setting in CT density/Density type test")
 
 
 def create_tomouniformity_popup(form):

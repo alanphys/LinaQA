@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>678</width>
-    <height>760</height>
+    <height>1032</height>
    </rect>
   </property>
   <property name="contextMenuPolicy">
@@ -264,6 +264,7 @@
      <addaction name="action_CatPhan"/>
      <addaction name="action_2DPhantoms"/>
      <addaction name="action_Gamma"/>
+     <addaction name="action_Density"/>
     </widget>
     <widget class="QMenu" name="menuRadiotherapy">
      <property name="title">
@@ -276,6 +277,7 @@
      <addaction name="action_Machine_Logs"/>
      <addaction name="action_Starshot"/>
      <addaction name="action_Winston_Lutz"/>
+     <addaction name="action_Density"/>
     </widget>
     <widget class="QMenu" name="menuNuclear_Medicine">
      <property name="title">
@@ -296,10 +298,16 @@
       <string>Type Here</string>
      </property>
     </widget>
+    <widget class="QMenu" name="menuType_Here_2">
+     <property name="title">
+      <string>Type Here</string>
+     </property>
+    </widget>
     <addaction name="menuRadiotherapy"/>
     <addaction name="menuRadiology"/>
     <addaction name="menuNuclear_Medicine"/>
     <addaction name="menuType_Here"/>
+    <addaction name="menuType_Here_2"/>
    </widget>
    <widget class="QMenu" name="menu_Help">
     <property name="title">
@@ -417,6 +425,7 @@
    <addaction name="action_Machine_Logs"/>
    <addaction name="action_Starshot"/>
    <addaction name="action_Winston_Lutz"/>
+   <addaction name="action_Density"/>
   </widget>
   <widget class="QToolBar" name="toolBar_Dx">
    <property name="windowTitle">
@@ -443,6 +452,7 @@
    <addaction name="action_Gamma"/>
    <addaction name="action_CatPhan"/>
    <addaction name="action_2DPhantoms"/>
+   <addaction name="action_Density"/>
   </widget>
   <widget class="QToolBar" name="toolBar_DCM">
    <property name="windowTitle">
@@ -539,7 +549,7 @@
     <string>3D Phantoms</string>
    </property>
    <property name="toolTip">
-    <string>Analyse 3D Phantoms. Long click to select phantom.</string>
+    <string>Analyse 3D Phantoms. Long or right click to select phantom.</string>
    </property>
    <property name="shortcutContext">
     <enum>Qt::WindowShortcut</enum>
@@ -1156,6 +1166,21 @@ Contrast</string>
    </property>
    <property name="toolTip">
     <string>Calculate SUV uptake. Long or right click to set parameters</string>
+   </property>
+  </action>
+  <action name="action_Density">
+   <property name="icon">
+    <iconset resource="LinaQA.qrc">
+     <normaloff>:/Icons/Icons/TomoCheese.png</normaloff>:/Icons/Icons/TomoCheese.png</iconset>
+   </property>
+   <property name="text">
+    <string>CT Density</string>
+   </property>
+   <property name="iconText">
+    <string>   CT Density   </string>
+   </property>
+   <property name="toolTip">
+    <string>Analyse density (cheese) phantom. Long or right click to select phantom</string>
    </property>
   </action>
  </widget>
