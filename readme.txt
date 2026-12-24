@@ -40,7 +40,7 @@ linaqa.bat \Path\to\DICOM\
 For Linux open a console in the install directory and run:
 linaqa.sh
 or
-linaqa.sh \Path\to\DICOM\
+linaqa.sh /Path/to/DICOM/
 
 In LinaQA, open a file either from the menu or toolbar. Drag and drop from your favourite file manager is also supported. Note: For multiple files such as a CatPhan series the files must be selected in the file open dialog. You can use <ctrl>-A to select all files.
 
@@ -53,10 +53,10 @@ Click the relevant Test button.
 Non image files such as machine logs (BIN) currently will not be displayed, but the test can still be run.
 
 6) Release notes
-These detail new or changed functionality in LinaQA. Please see the History for bug fixes
+These detail new or changed functionality in LinaQA. Please see the Git log for bug fixes
 
 Current
-The Windows version is available as a one-file executable containing all dependencies. Pylinac has been incorporated as a submodule PylinaQA. Add popup menu for Winston-Lutz. Add setting for image renumber on Save All.
+The Windows version is available as a one-file executable containing all dependencies. Pylinac has been incorporated as a submodule PylinaQA. Added popup menu for Winston-Lutz. Added setting for image renumber on Save All. PDF reports have been extensively overhauled. Electron density (cheese) phantom analysis has been added.
 
 Version 0.08
 Documentation added. Error handling improved. Flip image left-right and up-down added. Toggable image display between raw pixels and real world value map, e.g. dose for EPID or activity concentration for NM/PET added. Quick set popup menus added to change parameters and analyses on the fly. DRCS added to VMAT analysis. SUV uptake analysis (EARL) added. Settings moved to Tab interface. Setting added to toggle toolbar icon text on/off. Script files added to automatically invoke python and start LinaQA. XIM image handling added. Raster images converted to DICOM on import. GE Helios Daily analysis added.
